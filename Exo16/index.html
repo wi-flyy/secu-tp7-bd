@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion Persons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <table id="tablePersons">
+    <thead><tr><th class="num">N°</th><th>Nom</th><th>Prénom</th><th class="num">Points</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="footer"><span id="nbLignes"></span><span id="totalPoints"></span></div>
+
+  <div class="actions">
+    <!-- "Console" -> dataJson.php (diagramme slide 44 de l'énoncé) -->
+    <a class="btn console" href="dataJson.php?view=1">Console Tableau</a>
+    <a class="btn delete" id="btnSupprimer" href="formDelete.php">Supprimer</a>
+    <a class="btn update" id="btnModifier" href="formUpdate.php">Modifier</a>
+    <a class="btn add" href="formAdd.php">Ajouter</a>
+  </div>
+
+<script>
+  // Charge les données persistées depuis la BD via dataJson.php (lecture, slides 79-88)
+  fetch("dataJson.php")
+    .then(r => r.json())
+    .then(persons => {
+      const tbody = document.getElementById("tbody");
+      let total = 0;
+      persons.forEach(p => {
+        total += p.points;
+        const tr = document.createElement("tr");
+        // textContent : évite l'injection de HTML venant de la BD
+        [p.id, p.nom, p.prenom, p.points].forEach((v, i) => {
+          const td = document.createElement("td");
+          if (i === 0 || i === 3) td.className = "num";
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+        // Clic sur une ligne : l'id est transmis aux formulaires Modifier / Supprimer
+        tr.addEventListener("click", () => {
+          document.querySelectorAll("tr.selected").forEach(x => x.classList.remove("selected"));
+          tr.classList.add("selected");
+          document.getElementById("btnModifier").href  = "formUpdate.php?id=" + p.id;
+          document.getElementById("btnSupprimer").href = "formDelete.php?id=" + p.id;
+        });
+        tbody.appendChild(tr);
+      });
+      document.getElementById("nbLignes").textContent = persons.length + " ligne(s)";
+      document.getElementById("totalPoints").textContent = "Total point(s)= " + total;
+    })
+    .catch(() => { document.getElementById("nbLignes").textContent = "Erreur de chargement"; });
+</script>
+</body>
+</html>

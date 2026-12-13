@@ -1,0 +1,30 @@
+/* Feuille de style commune à toute la mini-application (Exo 16) */
+body { font-family: Arial, sans-serif; margin: 30px auto; max-width: 800px; }
+
+/* Tableau des personnes */
+table { width: 100%; border-collapse: collapse; }
+th { background: #007bbd; color: #fff; padding: 12px; }
+td { padding: 10px; border-bottom: 1px solid #ddd; }
+td.num, th.num { text-align: center; width: 60px; }
+tr.selected td { background: #cfe8f7; }          /* ligne sélectionnée */
+tbody tr { cursor: pointer; }
+
+/* Pied du tableau : nombre de lignes + total des points */
+.footer { display: flex; justify-content: space-between; background: #eee; padding: 10px; }
+
+/* Boutons */
+.actions { text-align: right; margin-top: 15px; }
+.btn { display: inline-block; padding: 7px 10px; color: #fff; font-weight: bold;
+       font-size: 13px; text-decoration: none; border: 0; cursor: pointer; }
+.btn.console { background: #bf8f00; }
+.btn.delete  { background: #f00; }
+.btn.update  { background: #000; }
+.btn.add     { background: #0b0; }
+.btn.cancel  { background: #777; }
+
+/* Formulaires */
+form p { margin: 12px 0; }
+label { display: inline-block; width: 70px; }
+input[type=text], input[type=number] { padding: 6px; width: 250px; }
+pre { background: #f4f4f4; padding: 15px; overflow: auto; }
+.error { color: #c00; font-weight: bold; }
